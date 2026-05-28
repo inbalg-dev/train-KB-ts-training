@@ -1,0 +1,7 @@
+{
+  "_doc": "SHA-256 of every .husky/* hook. Updated only when the hook is intentionally changed (the diff is reviewed in the PR). Verified by tests/contract/preCommitHooksHash.test.ts (P3-07).",
+  "_source": "implementation_andrules.md §15.5.3 + §15.8.3",
+  ".husky/pre-commit": "1e746070e2bce9756c9e6e9c08924f64252672f8c00f28bdd7f74adcb8ef4149",
+  ".husky/commit-msg": "62a20963cb727e5a4f1260a62f119966ac6e06e6c17dd3e36a1fcb0c81e8e12b",
+  ".husky/pre-push": "b61ac707ef85d5826c7b5d4436e072f19fc3551492420b229355d673795f6664"
+}

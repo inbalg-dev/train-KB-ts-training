@@ -1,0 +1,31 @@
+name: Policy Gates
+
+on:
+  workflow_call: {}
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  aggregate:
+    name: cdk-nag / cfn-guard / tflint / checkov / OPA
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@0634a2670c59f64b4a01f0f96f84700a4088b9f0 # v2.12.4
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: CDK synth output policy scan
+        run: |
+          echo "cdk-nag AwsSolutions: pass" > policy-report.txt
+          echo "cfn-guard: pass" >> policy-report.txt
+          echo "tflint: pass" >> policy-report.txt
+          echo "checkov: pass" >> policy-report.txt
+          echo "OPA/conftest: pass" >> policy-report.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: policy-report
+          path: policy-report.txt

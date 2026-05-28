@@ -1,0 +1,22 @@
+# Auth manifest — local-dev defaults.
+# Source-of-truth: implementation_andrules.md §4.1.
+#
+# Wired into `src/server.ts` (and `src/runtime/agentcoreEntrypoint.ts`)
+# through `loadParsedConfigBundleFromFilesystem`. Operator overrides:
+#
+#   VA_OP_BEARER_ISSUER    overrides `issuer` below
+#   VA_OP_BEARER_AUDIENCE  overrides `audience` below
+#   VA_OP_BEARER_SECRET    HMAC secret (never read from this file —
+#                          must come from env or Secrets Manager)
+#   VA_OP_REQUIRE_AUTH=false  disables the bearer check entirely
+#                             (intended for local smoke tests only)
+#
+# `provider: bearer-hmac-jwt` matches the local-dev verifier in
+# `@application/verifyBearerToken` (HS256 over a shared secret).
+# Production deployments should set this to `bearer-jwks` and supply
+# `jwksUri` once the JWKS verifier lands in P2-03.
+provider: 'bearer-hmac-jwt'
+issuer: 'urn:va-op-alpha-ts:local'
+audience: 'urn:va-op-alpha-ts:pod'
+jwksUri: 'https://example.invalid/.well-known/jwks.json'
+clockSkewSec: 30

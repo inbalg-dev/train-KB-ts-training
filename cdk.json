@@ -1,0 +1,14 @@
+{
+  "app": "npx tsx infra/bin/app.ts",
+  "watch": {
+    "include": ["infra/**"],
+    "exclude": ["node_modules", "dist", "cdk.out"]
+  },
+  "context": {
+    "env": "dev",
+    "account": "975050352202",
+    "region": "us-east-1",
+    "resourcePrefix": "va-op-alpha-ts",
+    "artifactBucket": "bedrock-agentcore-code-975050352202-us-east-1"
+  }
+}

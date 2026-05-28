@@ -1,0 +1,17 @@
+# Memory manifest — Python-parity stub.
+# Source-of-truth: implementation_andrules.md §4.1, §11.5 (memory tiers).
+# Verbatim port lands in P2-09.
+tiers:
+  contextual:
+    enabled: true
+    maxItems: 256
+  conversational:
+    enabled: true
+    maxItems: 64
+  semantic:
+    enabled: false
+    backend: 'inMemory'
+  episodic:
+    enabled: false
+  evaluative:
+    enabled: false

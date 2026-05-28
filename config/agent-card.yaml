@@ -1,0 +1,21 @@
+# Agent card manifest — wired into the runtime AgentCard.
+# Source-of-truth: implementation_andrules.md §4.1, §4.6.
+#
+# `agent.name`, `agent.version`, `authentication`, and `provider`
+# below flow into the runtime AgentCard surfaced at
+# `GET /.well-known/agent.json` via `src/server.ts`. The `skills` and
+# `capabilities` arrays are filled in from the live agent registry,
+# so leave them empty here (the registry is the source of truth).
+agent:
+  id: 'va-op-alpha-ts'
+  name: 'IT Operations Agent (TypeScript)'
+  version: '0.1.0'
+  description: 'TypeScript port of va-op-alpha. See implementation_andrules.md §4.6.'
+provider:
+  name: 'Agentic-IT-Operations-RnD'
+  homepage: 'https://github.com/Agentic-IT-Operations-RnD/va-op-alpha-ts'
+authentication:
+  type: 'bearer'
+defaultInputModes: ['text/plain', 'application/json']
+defaultOutputModes: ['application/json']
+skills: []

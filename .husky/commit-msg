@@ -1,0 +1,6 @@
+#!/usr/bin/env sh
+# .husky/commit-msg §15.5.3
+# Validate the message against Conventional Commits + DCO sign-off.
+# See commitlint.config.mjs for the full rule set.
+
+npx --no -- commitlint --edit "$1"

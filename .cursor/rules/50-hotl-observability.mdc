@@ -1,0 +1,95 @@
+---
+description: HOTL (Human-On-The-Loop) observability and supervision contracts.
+globs:
+  - "src/runtime/tracing.ts"
+  - "src/policy/**"
+  - "src/schemas/a2aModels/metadataKeys.ts"
+  - "src/controllers/**"
+alwaysApply: false
+---
+
+# HOTL observability checklist
+
+HOTL = Human-On-The-Loop. A supervisor (human or another agent) watches
+many in-flight tasks across many tenants and intervenes only when
+guardrails fire or risk crosses a threshold. The HOTL extension URI is
+`https://va-op-alpha.example.com/extensions/observability/v1`.
+
+## Streaming events
+
+- Use `tasks/resubscribe` for replay (a re-connecting client gets the
+  full event log before the live stream resumes).
+- The replay buffer is **tenant-filtered**: a tenant cannot replay a
+  task they don't own.
+- Streaming events follow the discriminated union in
+  `schemas/a2aModels/streaming.ts` (`status-update`, `artifact-update`,
+  `message`). The terminal event MUST carry `final: true`.
+
+## OTel / W3C trace context
+
+- Every inbound A2A call MAY carry `traceparent`, `tracestate`,
+  `baggage` in the message metadata. Use
+  `runtime/tracing.ts::extractTraceContext` to parse.
+- Every outbound A2A call MUST inject the same context using
+  `runtime/tracing.ts::injectTraceContext`. This propagates the trace
+  across the entire pod-hosted agent graph.
+- Span attributes from `runtime/tracing.ts::OTEL_ATTR_*` are emitted
+  on every span the runtime records. Never type these as raw
+  strings.
+
+## Standard task metadata
+
+Tasks SHOULD populate these metadata keys (all sourced from
+`schemas/a2aModels/metadataKeys.ts`):
+
+- `tenantId`, `actor`, `model`, `agent.id`, `agent.version`.
+- `cost.usd`, `tokenCount`, `latency.ms`.
+- `risk.score`, `risk.reason`, `guardrailsChecked`,
+  `guardrailViolations`.
+- `trace.id`.
+
+## OAuth scopes for supervisors
+
+The supervisor scope ladder lives in `policy/index.ts::Action`:
+
+- `agent:read` — list tasks/agents.
+- `agent:supervise` — subscribe to streams across tenants.
+- `agent:cancel` — issue `tasks/cancel`.
+- `agent:intervene` — resume HITL tasks on the supervised agent's
+  behalf.
+- `agent:supervise:guardrails` — see guardrail-event payloads.
+- `agent:audit` — read append-only audit log.
+
+`SUPERVISOR_SCOPES` (in `policy/index.ts`) bundles all six.
+
+## Guardrail events
+
+Guardrail events use one of three wire shapes (the pod supports all
+three; pick whichever matches the supervising tool's expectation):
+
+1. `GuardrailEvent.asDataPart()` — A2A `DataPart` with MIME type
+   `application/vnd.va-op-alpha.guardrail-event+json`.
+2. `GuardrailEvent.asStatusMessageMetadata()` — metadata bag on
+   `TaskStatus.message`.
+3. `GuardrailEvent.asAosEvent(messageId)` — a stand-alone
+   `MessageEvent` on the AOS stream.
+
+Severity must be `low` / `medium` / `high` / `critical`.
+`recommendedAction` must be `allow` / `warn-and-continue` /
+`pause-for-review` / `block` / `rollback`. The constructor uses the
+canonical enums from `policy/guardrails.ts`.
+
+## Tests
+
+A new HOTL surface MUST add tests for at least:
+
+1. `tasks/resubscribe` replays the buffer in correct order.
+2. Tenant filter rejects cross-tenant replay attempts.
+3. `traceparent` from inbound metadata is preserved in emitted spans.
+4. Guardrail event serializes correctly in all three wire shapes.
+
+## See also
+
+- `runtime/tracing.ts` — W3C primitives.
+- `policy/guardrails.ts` — `GuardrailEvent` helpers.
+- `policy/index.ts` — supervisor scopes.

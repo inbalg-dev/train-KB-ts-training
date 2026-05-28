@@ -1,0 +1,10 @@
+node_modules
+dist
+build
+coverage
+.artifacts
+docs-site
+*.tsbuildinfo
+package-lock.json
+implementation_andrules.md
+BACKLOG.md

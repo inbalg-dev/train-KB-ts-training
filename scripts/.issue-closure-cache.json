@@ -1,0 +1,3066 @@
+{
+  "TS-P0-01": {
+    "id": "TS-P0-01",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/identifiers/brandsApplied.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/identifiers/brandsApplied.test.ts",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/property/idempotencyKey.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/property/idempotencyKey.test.ts",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:55.914Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "no Research key, no external packages, no --research flag",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-p0-01-brand-every-enterprise-id-at-every-layer-boundary",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-P0-02": {
+    "id": "TS-P0-02",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/unit/utils/exhaustive.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/unit/utils/exhaustive.test.ts",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/exhaustivenessPattern.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/exhaustivenessPattern.test.ts",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:55.966Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "no Research key, no external packages, no --research flag",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-p0-02-add-assertnever-helper-and-adopt-across-discriminated-union-",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-P0-05": {
+    "id": "TS-P0-05",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/errors/codeDiscriminator.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/errors/codeDiscriminator.test.ts",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/errors/noLeakage.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/errors/noLeakage.test.ts",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:56.084Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "no Research key, no external packages, no --research flag",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-p0-05-normalize-the-domain-error-hierarchy",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-P0-06": {
+    "id": "TS-P0-06",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/unit/runtime/runtimeConfig/loadRuntimeConfig.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/unit/runtime/runtimeConfig/loadRuntimeConfig.test.ts",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/runtimeConfig/noEnvLeakage.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/runtimeConfig/noEnvLeakage.test.ts",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:56.136Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "no Research key, no external packages, no --research flag",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-p0-06-centralize-env-config-in-a-single-typed-runtime-config-modul",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-P0-09": {
+    "id": "TS-P0-09",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/runtime/agentcoreApp.parse.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/runtime/agentcoreApp.parse.test.ts",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/memory/sqliteRow.parse.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/memory/sqliteRow.parse.test.ts",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:56.176Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "no Research key, no external packages, no --research flag",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-p0-09-validate-aws-bedrock-sqlite-output-at-trust-boundaries",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-P0-10": {
+    "id": "TS-P0-10",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/integration/adapters/abortSignal.integration.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/integration/adapters/abortSignal.integration.test.ts",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/ports/abortSignalPropagation.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/ports/abortSignalPropagation.test.ts",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:56.246Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "no Research key, no external packages, no --research flag",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-p0-10-plumb-abortsignal-through-every-adapter-and-sdk-method",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-P0-11": {
+    "id": "TS-P0-11",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/protocols/jsonRpcBatch.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/protocols/jsonRpcBatch.test.ts",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:56.344Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "no Research key, no external packages, no --research flag",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-p0-11-replace-promiseall-over-json-rpc-batch-with-promiseallsettle",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-P0-12": {
+    "id": "TS-P0-12",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/integration/memory/sqliteFallback.integration.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/integration/memory/sqliteFallback.integration.test.ts",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:56.389Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "no Research key, no external packages, no --research flag",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-p0-12-replace-silent-sqlite-fallback-catch-with-structured-warn-me",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-P0-14": {
+    "id": "TS-P0-14",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/integration/runtime/errorHandler.integration.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/integration/runtime/errorHandler.integration.test.ts",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/integration/runtime/redaction.integration.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/integration/runtime/redaction.integration.test.ts",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:56.681Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "no Research key, no external packages, no --research flag",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-p0-14-add-fastify-seterrorhandler-correlation-id-propagation",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-P0-16": {
+    "id": "TS-P0-16",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/integration/artifacts/writeScanner.integration.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/integration/artifacts/writeScanner.integration.test.ts",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/artifacts/scannerWired.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/artifacts/scannerWired.test.ts",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:56.741Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "no Research key, no external packages, no --research flag",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-p0-16-run-artifact-scanner-pipeline-inside-localobjectartifactadap",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-P0-18": {
+    "id": "TS-P0-18",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/property/idempotencyKey.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/property/idempotencyKey.test.ts",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/policy/idempotencyTenantIsolation.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/policy/idempotencyTenantIsolation.test.ts",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:57.075Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "no Research key, no external packages, no --research flag",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-p0-18-add-idempotency-key-support-across-the-public-surface",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-P0-19": {
+    "id": "TS-P0-19",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run docs:api-extract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run docs:api-extract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/index/noExportStar.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/index/noExportStar.test.ts",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:57.215Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "no Research key, no external packages, no --research flag",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-p0-19-replace-18-export-in-srcindexts-with-explicit-named-exports",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-P0-20": {
+    "id": "TS-P0-20",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/structure/modularFolderContract.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/structure/modularFolderContract.test.ts",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:57.261Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "no Research key, no external packages, no --research flag",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-p0-20-apply-modular-folder-contract-to-monolithic-barrels",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-P0-21": {
+    "id": "TS-P0-21",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/ports/coverage.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/ports/coverage.test.ts",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:57.297Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "no Research key, no external packages, no --research flag",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-p0-21-per-port-shape-contract-tests-auto-derived-port-freeze-list",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-P0-22": {
+    "id": "TS-P0-22",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:property",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:property",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/property/coverage.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/property/coverage.test.ts",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:57.358Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "perplexity failed: perplexity client not configured",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-p0-22-migrate-property-tests-to-real-fast-check-runs",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-P0-24": {
+    "id": "TS-P0-24",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract -- architectureParity",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract -- architectureParity",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:57.395Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "no Research key, no external packages, no --research flag",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-p0-24-architecture-parity-contract-test-eslint-zones-dependency-cr",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-CAP-P0-02": {
+    "id": "TS-CAP-P0-02",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/ports/workflowOrchestrator.shape.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/ports/workflowOrchestrator.shape.test.ts",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/integration/orchestration/rcaCodefix.graph.integration.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/integration/orchestration/rcaCodefix.graph.integration.test.ts",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:57.458Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "perplexity failed: perplexity client not configured",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-cap-p0-02-langgraphjs-for-explicit-state-graph-orchestration",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-CAP-P0-03": {
+    "id": "TS-CAP-P0-03",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/integration/orchestration/temporal.integration.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/integration/orchestration/temporal.integration.test.ts",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:57.529Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "perplexity failed: perplexity client not configured",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-cap-p0-03-optional-temporal-sdk-adapter-for-durable-execution",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-CAP-P0-04": {
+    "id": "TS-CAP-P0-04",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/ports/reasoningStrategy.shape.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/ports/reasoningStrategy.shape.test.ts",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:57.557Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "perplexity failed: perplexity client not configured",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-cap-p0-04-pluggable-reasoning-strategies",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-CAP-P0-05": {
+    "id": "TS-CAP-P0-05",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/ports/reflection.shape.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/ports/reflection.shape.test.ts",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/integration/application/rcaCodefix.reflection.integration.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/integration/application/rcaCodefix.reflection.integration.test.ts",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:57.624Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "perplexity failed: perplexity client not configured",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-cap-p0-05-reflection-self-critique-verification-loop",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-CAP-P0-06": {
+    "id": "TS-CAP-P0-06",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/runtime/telemetry.shape.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/runtime/telemetry.shape.test.ts",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/integration/runtime/traceparent.integration.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/integration/runtime/traceparent.integration.test.ts",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:57.676Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "perplexity failed: perplexity client not configured",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-cap-p0-06-opentelemetry-genai-semantic-conventions",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-CAP-P0-07": {
+    "id": "TS-CAP-P0-07",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/adapters/traceExporter.contract.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/adapters/traceExporter.contract.test.ts",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/integration/observability/langsmith.integration.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/integration/observability/langsmith.integration.test.ts",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:57.709Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "perplexity failed: perplexity client not configured",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-cap-p0-07-langsmith-langfuse-braintrust-trace-export",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-CAP-P0-08": {
+    "id": "TS-CAP-P0-08",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:eval:golden",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:eval:golden",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:eval:trajectory",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:eval:trajectory",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:eval:pairwise",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:eval:pairwise",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/evalSuiteShape.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/evalSuiteShape.test.ts",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:57.760Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "perplexity failed: perplexity client not configured",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-cap-p0-08-three-minimum-eval-suites-in-testseval",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-CAP-P0-10": {
+    "id": "TS-CAP-P0-10",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/integration/memory/hybridRetrieval.integration.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/integration/memory/hybridRetrieval.integration.test.ts",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/integration/cache/redisSemantic.integration.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/integration/cache/redisSemantic.integration.test.ts",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:57.811Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "perplexity failed: perplexity client not configured",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-cap-p0-10-hybrid-retrieval-caching",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-CAP-P0-11": {
+    "id": "TS-CAP-P0-11",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/integration/codeFix/patchGenerator.golden.integration.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/integration/codeFix/patchGenerator.golden.integration.test.ts",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:58.013Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "perplexity failed: perplexity client not configured",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-cap-p0-11-ast-repo-manipulation-foundation",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-CAP-P0-12": {
+    "id": "TS-CAP-P0-12",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/ports/sandboxExecutor.shape.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/ports/sandboxExecutor.shape.test.ts",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/adapters/sandbox.contract.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/adapters/sandbox.contract.test.ts",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/integration/sandbox/networkAllowList.integration.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/integration/sandbox/networkAllowList.integration.test.ts",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/integration/sandbox/abortSignal.integration.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/integration/sandbox/abortSignal.integration.test.ts",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:58.058Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "perplexity failed: perplexity client not configured",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-cap-p0-12-sandboxed-patch-execution",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-CAP-P0-13": {
+    "id": "TS-CAP-P0-13",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:eval:swe-bench",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:eval:swe-bench",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/eval/sweBenchHarnessShape.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/eval/sweBenchHarnessShape.test.ts",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:58.089Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "perplexity failed: perplexity client not configured",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-cap-p0-13-swe-bench-lite-local-eval-target",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-CAP-P0-15": {
+    "id": "TS-CAP-P0-15",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/ports/policyEngine.shape.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/ports/policyEngine.shape.test.ts",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/policy/bundleSignatures.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/policy/bundleSignatures.test.ts",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/integration/policy/policyEngine.opa.integration.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/integration/policy/policyEngine.opa.integration.test.ts",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:58.122Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "perplexity failed: perplexity client not configured",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-cap-p0-15-policy-engine-for-tool-authorization-opa-cedar",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-CAP-P0-16": {
+    "id": "TS-CAP-P0-16",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/integration/audit/hashChain.integration.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/integration/audit/hashChain.integration.test.ts",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run audit:verify",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run audit:verify",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:58.152Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "perplexity failed: perplexity client not configured",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-cap-p0-16-tamper-evident-audit-logs-sigstore-hash-chain",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-CAP-P0-17": {
+    "id": "TS-CAP-P0-17",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/mcpJsonRpcServer.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/mcpJsonRpcServer.test.ts",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/e2e/mcp.e2e.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/e2e/mcp.e2e.test.ts",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/mcpSpecConformance.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/mcpSpecConformance.test.ts",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:58.194Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "perplexity failed: perplexity client not configured",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-cap-p0-17-mcp-2025-06-18-server-full-spec",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-CAP-P0-18": {
+    "id": "TS-CAP-P0-18",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/a2aJsonRpcServer.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/a2aJsonRpcServer.test.ts",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/integration/a2a/signedAgentCard.integration.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/integration/a2a/signedAgentCard.integration.test.ts",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/e2e/a2a.e2e.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/e2e/a2a.e2e.test.ts",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:58.230Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "perplexity failed: perplexity client not configured",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-cap-p0-18-a2a-v05-server-with-signed-agent-cards",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-CAP-P0-19": {
+    "id": "TS-CAP-P0-19",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run docs:openapi-lint",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run docs:openapi-lint",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/openapiLint.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/openapiLint.test.ts",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/openapi/openapiSchemaConformance.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/openapi/openapiSchemaConformance.test.ts",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:58.282Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "perplexity failed: perplexity client not configured",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-cap-p0-19-openapi-31-emitter-from-zod-schemas",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-CAP-P0-20": {
+    "id": "TS-CAP-P0-20",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run sdk:generate",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run sdk:generate",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/sdk/sdkOpenapiParity.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/sdk/sdkOpenapiParity.test.ts",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:58.322Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "perplexity failed: perplexity client not configured",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-cap-p0-20-type-safe-sdk-client-generation-from-openapi",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-P0-08": {
+    "id": "TS-P0-08",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/e2e/jsonRpc.e2e.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/e2e/jsonRpc.e2e.test.ts",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/protocols/jsonRpcMethodRegistry.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/protocols/jsonRpcMethodRegistry.test.ts",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:58.357Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "no Research key, no external packages, no --research flag",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-p0-08-wire-real-json-rpc-dispatch-behind-jsonrpc",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-P0-13": {
+    "id": "TS-P0-13",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/protocols/errorCatalog.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/protocols/errorCatalog.test.ts",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/protocols/noLeakage.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/protocols/noLeakage.test.ts",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:58.411Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "no Research key, no external packages, no --research flag",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-p0-13-replace-raw-errormessage-json-rpc-mapping-with-a-safe-catalo",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-P0-15": {
+    "id": "TS-P0-15",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/integration/memory/promptInjectionWriteScan.integration.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/integration/memory/promptInjectionWriteScan.integration.test.ts",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/integration/memory/failClosedNoScanner.integration.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/integration/memory/failClosedNoScanner.integration.test.ts",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:58.437Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "no Research key, no external packages, no --research flag",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-p0-15-run-prompt-injection-scanner-on-memory-write-fail-closed",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-P0-23": {
+    "id": "TS-P0-23",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:e2e",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:e2e",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/structure/e2eDrivesHttp.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/structure/e2eDrivesHttp.test.ts",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:58.477Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "no Research key, no external packages, no --research flag",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-p0-23-add-real-e2e-http-json-rpc-mcp-tests",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-P0-04": {
+    "id": "TS-P0-04",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/result/migratedSurfaces.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/result/migratedSurfaces.test.ts",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:58.515Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "no Research key, no external packages, no --research flag",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-p0-04-adopt-resultt-e-discriminated-union-for-expected-failures",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-CAP-P0-14": {
+    "id": "TS-CAP-P0-14",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/ports/promptInjectionDefense.shape.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/ports/promptInjectionDefense.shape.test.ts",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/integration/policy/promptInjection.failClosed.integration.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/integration/policy/promptInjection.failClosed.integration.test.ts",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/integration/policy/promptInjection.chain.integration.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/integration/policy/promptInjection.chain.integration.test.ts",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:58.553Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "perplexity failed: perplexity client not configured",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-cap-p0-14-prompt-injection-defense-layer-multi-adapter-fail-closed",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-P0-03": {
+    "id": "TS-P0-03",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:unit -- src/sdk/__tests__/client.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:unit -- src/sdk/__tests__/client.test.ts",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/sdk/noUnsafeCasts.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/sdk/noUnsafeCasts.test.ts",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:58.661Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "no Research key, no external packages, no --research flag",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-p0-03-eliminate-as-unknown-as-and-recordstring-unknown-cast-patter",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-P0-07": {
+    "id": "TS-P0-07",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/configs/manifest.parse.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/configs/manifest.parse.test.ts",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/contracts/contracts.parse.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/contracts/contracts.parse.test.ts",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:58.781Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "no Research key, no external packages, no --research flag",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-p0-07-apply-zod-schema-parse-at-every-config-bundle-load-boundary",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-P0-17": {
+    "id": "TS-P0-17",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/integration/runtime/agentCardAuth.integration.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/integration/runtime/agentCardAuth.integration.test.ts",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:58.839Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "no Research key, no external packages, no --research flag",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-p0-17-stop-returning-the-full-agentcard-on-bearer-header-presence",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-CAP-P0-01": {
+    "id": "TS-CAP-P0-01",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/ports/modelGateway.shape.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/ports/modelGateway.shape.test.ts",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/adapters/modelGateway.contract.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/adapters/modelGateway.contract.test.ts",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:59.108Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "perplexity failed: perplexity client not configured",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-cap-p0-01-adopt-vercel-ai-sdk-v5-as-the-canonical-model-gateway",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  },
+  "TS-CAP-P0-09": {
+    "id": "TS-CAP-P0-09",
+    "phase": "awaiting-review",
+    "attempts": 1,
+    "gates": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run typecheck",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run lint -- --max-warnings=0",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run lint -- --max-warnings=0",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run boundaries",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run boundaries",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "npm run test:contract",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] npm run test:contract",
+        "stderrTail": "",
+        "passed": true
+      },
+      {
+        "command": "tests/contract/memory/eraseTenant.test.ts",
+        "exitCode": 0,
+        "durationMs": 0,
+        "stdoutTail": "[dry-run] tests/contract/memory/eraseTenant.test.ts",
+        "stderrTail": "",
+        "passed": true
+      }
+    ],
+    "updatedAt": "2026-05-10T03:27:59.201Z",
+    "grounding": {
+      "performed": false,
+      "mode": "skipped",
+      "summary": "perplexity failed: perplexity client not configured",
+      "sources": [],
+      "costUsd": 0
+    },
+    "branch": "closure/ts-cap-p0-09-four-tier-memory-architecture",
+    "reflection": {
+      "approve": true,
+      "severity": "ok",
+      "reasons": ["all gates passed (no LLM judge configured)"]
+    },
+    "prNumber": 0
+  }
+}

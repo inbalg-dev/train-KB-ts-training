@@ -1,0 +1,140 @@
+# Dependabot v2 — automated dependency PRs with strict allow-listing.
+#
+# Source-of-truth: implementation_andrules.md §14.12 (Renovate / Dependabot).
+# Backlog: P0-08 (SHA-pin GHA actions + Dependabot allow-list).
+#
+# Allow-list philosophy: only the dependency families we actively curate. Any
+# other dependency must be added explicitly to this file BEFORE Dependabot
+# will open a PR against it. This is a defensive guardrail against
+# typosquats and drift.
+
+version: 2
+
+updates:
+  # ---------------------------------------------------------------------
+  # GitHub Actions — pinned by SHA (P0-08). Dependabot bumps the SHA in
+  # lock-step with the version comment so the diff is reviewable.
+  # ---------------------------------------------------------------------
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+      day: 'monday'
+      time: '04:00'
+      timezone: 'Etc/UTC'
+    open-pull-requests-limit: 10
+    labels:
+      - 'area:ci'
+      - 'type:deps'
+      - 'priority:p2'
+    commit-message:
+      prefix: 'ci'
+      include: 'scope'
+    reviewers:
+      - 'itayn'
+
+  # ---------------------------------------------------------------------
+  # npm — TypeScript runtime + tooling. Grouped by family to keep PR noise
+  # manageable. Major bumps require a separate PR for human review.
+  # ---------------------------------------------------------------------
+  - package-ecosystem: 'npm'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+      day: 'monday'
+      time: '04:30'
+      timezone: 'Etc/UTC'
+    open-pull-requests-limit: 10
+    labels:
+      - 'area:deps'
+      - 'type:deps'
+      - 'priority:p2'
+    commit-message:
+      prefix: 'build'
+      include: 'scope'
+    reviewers:
+      - 'itayn'
+    groups:
+      aws-sdk:
+        patterns:
+          - '@aws-sdk/*'
+        update-types:
+          - 'minor'
+          - 'patch'
+      fastify-stack:
+        patterns:
+          - 'fastify'
+          - '@fastify/*'
+          - 'fastify-plugin'
+          - 'fast-jwt'
+        update-types:
+          - 'minor'
+          - 'patch'
+      opentelemetry:
+        patterns:
+          - '@opentelemetry/*'
+        update-types:
+          - 'minor'
+          - 'patch'
+      eslint-stack:
+        patterns:
+          - 'eslint'
+          - '@eslint/*'
+          - 'eslint-plugin-*'
+          - 'eslint-config-*'
+          - 'eslint-import-resolver-*'
+          - 'typescript-eslint'
+          - '@typescript-eslint/*'
+          - '@stylistic/eslint-plugin'
+          - '@vitest/eslint-plugin'
+        update-types:
+          - 'minor'
+          - 'patch'
+      vitest-stack:
+        patterns:
+          - 'vitest'
+          - '@vitest/*'
+        update-types:
+          - 'minor'
+          - 'patch'
+      types:
+        patterns:
+          - '@types/*'
+        update-types:
+          - 'minor'
+          - 'patch'
+    ignore:
+      # Major bumps must be opened manually after a human reviews the
+      # CHANGELOG and migrates the codebase. Dependabot still emits PRs
+      # for minor/patch on these.
+      - dependency-name: 'typescript'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'eslint'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'fastify'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'vitest'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@modelcontextprotocol/sdk'
+        update-types: ['version-update:semver-major']
+
+  # ---------------------------------------------------------------------
+  # Docker — base image SHA-pinning (P4 lands the Dockerfile fully).
+  # ---------------------------------------------------------------------
+  - package-ecosystem: 'docker'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+      day: 'monday'
+      time: '05:00'
+      timezone: 'Etc/UTC'
+    open-pull-requests-limit: 5
+    labels:
+      - 'area:ci'
+      - 'type:deps'
+      - 'priority:p2'
+    commit-message:
+      prefix: 'ci'
+      include: 'scope'
+    reviewers:
+      - 'itayn'

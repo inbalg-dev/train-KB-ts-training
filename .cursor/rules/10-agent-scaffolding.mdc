@@ -1,0 +1,111 @@
+---
+description: Strict rules for scaffolding a new agent in the va-op-alpha-ts pod.
+globs:
+  - "src/agents/**"
+alwaysApply: false
+---
+
+# Agent scaffolding rules
+
+## The strict skeleton
+
+Every agent under `src/agents/<name>/` MUST match this layout exactly
+(this is what `agents/_template/` contains):
+
+```
+agents/<name>/
+├── index.ts                # canonical agent-init barrel
+├── constants.ts            # typed constants — single source of truth
+├── application.ts          # LangGraph + protocol-neutral service
+├── certification.ts        # golden scenarios
+├── tools/                  # external-surface adapters (one module per surface)
+│   ├── index.ts            # re-exports the public tool API
+│   └── README.md           # how to add a new tool
+├── contracts/              # eight markdown verticals (SOUL, SKILLS, …)
+│   └── *.md
+├── __tests__/              # vitest unit tests
+└── (config.yaml)           # optional agent-local config
+```
+
+Adding extra `.ts` files at the agent root (e.g. `repos.ts`,
+`policies.ts`) is allowed only when they represent **substantial
+in-process ports** that don't reach outside the process. External
+surfaces ALWAYS live under `tools/`.
+
+## Always
+
+1. Use `npm run new-agent <agent_name>` to scaffold a new agent (it
+   copies `agents/_template/` and substitutes the placeholders).
+   NEVER hand-create a folder under `agents/`.
+2. The agent name is `snake_case` and matches its folder name exactly
+   (e.g. `rca_codefix`, `incident_triage`, NOT `rcaCodefix`).
+3. Populate all eight **vertical contract markdown files** under
+   `agents/<name>/contracts/`: `SOUL.md`, `SKILLS.md`, `TOOLS.md`,
+   `ROUTER.md`, `MEMORY.md`, `MANNERS.md`, `EVALUATION.md`,
+   `ORCHESTRATION.md`. Verticals are documentation-first; the runtime
+   layers (`constants.ts`, `application.ts`, `tools/`,
+   `certification.ts`) implement what the contracts specify.
+4. Register the agent in `createAgentRegistry` in
+   `src/agents/index.ts` so its A2A method namespace is folded into
+   the pod's JSON-RPC dispatcher.
+5. Define every A2A method, scope, default, and other agent literal
+   in `agents/<name>/constants.ts` as exported `const ... as const`
+   values. Register the namespace at module load:
+
+   ```ts
+   import { registerExtension } from '@protocols/a2a.js';
+   import { A2A_METHOD_NAMESPACE } from './constants.js';
+
+   registerExtension(A2A_METHOD_NAMESPACE);
+   ```
+
+   The hard rule is: **no A2A method, scope, agent_id, or other
+   reusable literal appears as a string in `application.ts`,
+   `tools/`, or `certification.ts`**. Always import from
+   `constants.ts`.
+6. Add external-surface adapters under `tools/<surface>.ts`, one
+   module per surface. Re-export the public class from
+   `tools/index.ts`. Update the agent's `contracts/TOOLS.md` to
+   describe the side effects, sandboxing, scopes, and failure modes.
+7. Update the agent's own `contracts/ORCHESTRATION.md` with any new
+   A2A methods, scopes, or default model profiles.
+8. Wire the agent into the pod's JSON-RPC dispatcher
+   (`src/agents/index.ts::createAgentRegistry`) by importing its
+   method namespace and adding a handler branch.
+9. Add unit tests under `src/agents/<name>/__tests__/` that cover at
+   least: A2A method validation, HITL pause/resume, certification
+   scenario.
+
+## Never
+
+- NEVER import another agent's modules
+  (`from '@/agents/<other>/...'` is forbidden across agent
+  boundaries).
+- NEVER add an A2A method directly to `protocols/a2a.ts` —
+  `CANONICAL_A2A_METHODS` is reserved for spec-defined methods. Agent
+  methods register via `registerExtension`.
+- NEVER hard-code an agent literal (A2A method, scope, agent_id) in
+  `application.ts`, `tools/`, `certification.ts`, or test code —
+  always import from `agents/<name>/constants.ts`.
+- NEVER ship a new agent without:
+  - The strict skeleton above (`index.ts`, `constants.ts`,
+    `application.ts`, `certification.ts`, `tools/`, `contracts/`,
+    `__tests__/`).
+  - Eight vertical contract MDs in `contracts/` (even if stubs).
+  - At least one skill in the AgentCard.
+  - At least one A2A method registered.
+  - One unit test exercising HITL.
+  - One certification scenario.
+- NEVER add per-vertical TypeScript stubs (`soul.ts`, `skills.ts`,
+  etc.) inside an agent folder — verticals are MD-only by design.
+- NEVER put a flat `adapters.ts` at the agent root in the strict
+  skeleton — external surfaces belong in `tools/`. Substantial
+  in-process ports may live in their own named file (`repos.ts`,
+  `policies.ts`).
+
+## See also
+
+- `00-pod-architecture.mdc` — what goes where.
+- `20-a2a-schemas.mdc` — wire-shape rules.
+- `30-naming-conventions.mdc` — file/folder/method naming.
+- `99-banned-patterns.mdc` — forbidden patterns at review time.

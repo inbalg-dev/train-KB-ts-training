@@ -1,0 +1,29 @@
+# gitleaks.toml §15.5.4 — pre-commit secret-scanning rules.
+#
+# Source-of-truth: implementation_andrules.md §15.5.4.
+# BACKLOG: P0-06.
+#
+# Layered approach:
+#   1. pre-commit (this file)        — gitleaks@8.19.x, sub-300 ms on staged content
+#   2. CI deep-scan (P3-13)          — trufflehog@3.x, verifies live key reuse
+#
+# This file inherits the upstream default ruleset (`useDefault = true`) plus a
+# narrow allow-list for known-rotated example keys used in docs / fixtures.
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allowed test fixtures and rotated examples"
+paths = [
+  '''tests/fixtures/.*\.json$''',
+  '''docs/.*\.md$''',
+  '''implementation_andrules\.md$''',
+  '''BACKLOG\.md$''',
+  '''SECURITY\.md$''',
+  '''README\.md$''',
+]
+regexes = [
+  '''AKIA0EXAMPLEROTATED''',
+  '''ghp_EXAMPLE_ROTATED''',
+]

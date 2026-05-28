@@ -1,0 +1,55 @@
+# Models manifest — provider selection for the LlmProviderPort factory.
+# Mirrors the per-profile schema used by va-op-alpha's
+# config/models.yaml so OSS and AWS deployments share one shape.
+#
+# Selection order (see @adapters/llmProvider/createLlmProvider):
+#   1. process.env.LLM_PROVIDER, if it names an enabled provider.
+#   2. `defaultProvider` below.
+#
+# OSS deployments: use `litellm` and point LITELLM_PROXY_URL at a LiteLLM
+# Proxy (https://docs.litellm.ai/docs/simple_proxy).
+# AWS deployments: use `bedrock`; the adapter calls
+# @aws-sdk/client-bedrock-runtime ConverseCommand directly.
+# Tests / local default: use `mock`.
+#
+# Per-entry knobs (all optional except id/enabled/defaultModel):
+#   - temperature   — default sampling temperature (>= 0).
+#   - maxTokens     — default response cap (positive integer).
+#   - capabilities  — free-form tags used by planners to pick the
+#                     right profile. Allowed values:
+#                     reasoning | tool_calling | rag | deterministic | experimental.
+providers:
+  - id: 'litellm'
+    enabled: true
+    defaultModel: 'claude-3-sonnet'
+    temperature: 0
+    maxTokens: 4096
+    capabilities:
+      - reasoning
+      - tool_calling
+      - rag
+    # proxyUrl resolved from env LITELLM_PROXY_URL at runtime.
+  - id: 'bedrock'
+    enabled: true
+    # Validated 2026-05-13 against account 975050352202 (ap-southeast-2).
+    # claude-3-5-sonnet-20240620-v1:0 not active in this account.
+    # nova-micro is ON_DEMAND and responds in ~1.7 s (1684 ms measured).
+    # Switch to anthropic.claude-3-5-sonnet-20241022-v2:0 once model access
+    # is enabled in Bedrock console → Model access for this account.
+    defaultModel: 'amazon.nova-micro-v1:0'
+    temperature: 0
+    maxTokens: 4096
+    capabilities:
+      - reasoning
+      - tool_calling
+      - rag
+    # region resolved from env AWS_REGION (default us-east-1) at runtime.
+    # Validated region: ap-southeast-2 (set AWS_REGION=ap-southeast-2 for this account).
+  - id: 'mock'
+    enabled: true
+    defaultModel: 'mock-1'
+    temperature: 0
+    maxTokens: 1024
+    capabilities:
+      - deterministic
+defaultProvider: 'litellm'

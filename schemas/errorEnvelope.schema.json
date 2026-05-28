@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://va-op-alpha-ts.example/schemas/errorEnvelope.schema.json",
+  "title": "ErrorEnvelope",
+  "description": "Canonical error envelope used by REST and A2A controllers. Mirrors src/schemas/a2a.ts JsonRpcErrorEnvelopeSchema.",
+  "type": "object",
+  "required": ["code", "message"],
+  "properties": {
+    "code": { "type": "integer" },
+    "message": { "type": "string", "minLength": 1 },
+    "data": {}
+  },
+  "additionalProperties": false
+}
