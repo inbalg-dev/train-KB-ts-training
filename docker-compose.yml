@@ -1,0 +1,56 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8080
+      VA_OP_BUNDLE_HASH: compose-smoke
+      SEAWEEDFS_S3_ENDPOINT: http://artifact-store:8333
+      PG_HOST: vector-db
+      PG_PORT: 5432
+      PG_DATABASE: va_op_alpha_ts
+      PG_USER: va_op_alpha_ts
+      PG_PASSWORD: va_op_alpha_ts
+    ports:
+      - '8080:8080'
+    depends_on:
+      vector-db:
+        condition: service_healthy
+      artifact-store:
+        condition: service_healthy
+    healthcheck:
+      test: 'node -e "fetch(''http://127.0.0.1:8080/health'').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"'
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
+
+  artifact-store:
+    image: chrislusf/seaweedfs:latest
+    command: server -s3
+    ports:
+      - '18333:8333'
+      - '19333:9333'
+    healthcheck:
+      test: ['CMD', 'curl', '-sf', 'http://localhost:8333/']
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  vector-db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: va_op_alpha_ts
+      POSTGRES_USER: va_op_alpha_ts
+      POSTGRES_PASSWORD: va_op_alpha_ts
+    ports:
+      - '15432:5432'
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U va_op_alpha_ts -d va_op_alpha_ts']
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s

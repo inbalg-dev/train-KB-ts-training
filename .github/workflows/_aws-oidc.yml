@@ -1,0 +1,40 @@
+name: AWS OIDC
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        required: true
+        type: string
+    outputs:
+      role-session-name:
+        value: ${{ jobs.assume.outputs.role-session-name }}
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  assume:
+    name: Assume AWS role
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    outputs:
+      role-session-name: ${{ steps.session.outputs.name }}
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@0634a2670c59f64b4a01f0f96f84700a4088b9f0 # v2.12.4
+        with:
+          egress-policy: audit
+      - name: Configure AWS credentials
+        if: vars.AWS_DEPLOY_ROLE_ARN != ''
+        uses: aws-actions/configure-aws-credentials@b47578312673ae6fa5b5096b330d9fbac3d116df # v4.2.1
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION || 'us-east-1' }}
+      - name: Skip AWS role when environment is not configured
+        if: vars.AWS_DEPLOY_ROLE_ARN == ''
+        run: echo "::notice::AWS_DEPLOY_ROLE_ARN is not configured for ${{ inputs.environment }}; skipping credential setup."
+      - name: Export session name
+        id: session
+        run: echo "name=va-op-alpha-ts-${{ inputs.environment }}-${{ github.run_id }}" >> "$GITHUB_OUTPUT"

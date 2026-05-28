@@ -1,0 +1,7 @@
+# Rate-limits manifest — Python-parity stub.
+# Source-of-truth: implementation_andrules.md §4.1, §10.5 #19 (G-AP-1).
+# Verbatim port lands in P2-08.
+defaults:
+  capacity: 100
+  refillPerSecond: 10
+buckets: []

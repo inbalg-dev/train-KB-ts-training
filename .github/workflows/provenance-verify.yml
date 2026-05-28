@@ -1,0 +1,36 @@
+name: Provenance Verify
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: provenance-verify-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  provenance-verify:
+    name: RCA provenance verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: >-
+      startsWith(github.head_ref, 'rca/') ||
+      contains(github.event.pull_request.title, '[RCA]') ||
+      contains(join(github.event.pull_request.labels.*.name, ','), 'rca-generated')
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Require RCA provenance attestation
+        run: |
+          set -euo pipefail
+          test -s .artifacts/provenance/rca-attestation.intoto.jsonl
+
+      - name: Require human approval invariant marker
+        run: |
+          set -euo pipefail
+          test -s .artifacts/provenance/requires-human-approval.txt

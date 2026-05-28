@@ -1,0 +1,38 @@
+name: Smoke Verify
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        required: true
+        type: string
+      base-url:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Smoke ${{ inputs.environment }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@0634a2670c59f64b4a01f0f96f84700a4088b9f0 # v2.12.4
+        with:
+          egress-policy: audit
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Setup Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+      - run: npm ci --ignore-scripts
+      - name: Install platform-specific native binaries
+        if: runner.os == 'Linux'
+        run: npm install --no-save --ignore-scripts @esbuild/linux-x64 @rolldown/binding-linux-x64-gnu
+      - name: Probe SLO JSON
+        run: npx tsx scripts/ops/smoke.ts --env=${{ inputs.environment }} --base-url=${{ inputs.base-url }}

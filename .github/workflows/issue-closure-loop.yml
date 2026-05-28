@@ -1,0 +1,125 @@
+# Autonomous issue-closure loop runner.
+#
+# Iterates the spec-doc P0 sweep until budget is exhausted: deep RCA →
+# Perplexity grounding (when warranted) → Cursor CLI sub-agent fix → mechanical
+# acceptance gates → reflection critic → draft PR + comment. Never auto-merges.
+#
+# Source-of-truth: docs/architecture/issue-closure-loop.md.
+
+name: issue-closure-loop
+
+on:
+  schedule:
+    # Run nightly at 02:00 UTC.
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+    inputs:
+      max_issues:
+        description: 'Cap the number of issues attempted in this run.'
+        required: false
+        default: '5'
+      budget_usd:
+        description: 'Total dollar budget for Perplexity + LLM calls.'
+        required: false
+        default: '10.00'
+      filter:
+        description: 'Optional regex against issue ID (e.g. ^TS-P0-).'
+        required: false
+        default: ''
+      dry_run:
+        description: 'Plan-only run (no PRs, no comments).'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: issue-closure-loop
+  cancel-in-progress: false
+
+jobs:
+  closure-sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - name: Checkout
+        uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # v4.1.7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@1e60f620b9541d16bece96c5465dc8ee9832be0b # v4.0.3
+        with:
+          node-version: '22.14.0'
+          cache: 'npm'
+
+      - name: Install (no scripts)
+        run: npm ci --ignore-scripts
+      - name: Install platform-specific native binaries
+        if: runner.os == 'Linux'
+        run: npm install --no-save --ignore-scripts @esbuild/linux-x64 @rolldown/binding-linux-x64-gnu
+
+      - name: Configure git identity
+        run: |
+          git config user.name 'va-op-alpha-ts-closure-bot'
+          git config user.email 'closure-bot@users.noreply.github.com'
+
+      - name: Authenticate gh
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN_REPO_WRITE }}
+        run: gh auth status
+
+      - name: Restore closure cache
+        uses: actions/cache@0c45773b623bea8c8e75f6c82b208c3cf94ea4f9 # v4.0.2
+        with:
+          path: scripts/.issue-closure-cache.json
+          key: closure-cache-${{ github.repository }}-${{ github.run_number }}
+          restore-keys: closure-cache-${{ github.repository }}-
+
+      - name: Run closure loop
+        env:
+          PERPLEXITY_API_KEY: ${{ secrets.PERPLEXITY_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GH_TOKEN: ${{ secrets.GH_TOKEN_REPO_WRITE }}
+        run: |
+          set -euo pipefail
+          ARGS=(
+            --max-issues "${{ github.event.inputs.max_issues || '5' }}"
+            --budget-usd "${{ github.event.inputs.budget_usd || '10.00' }}"
+          )
+          if [ -n "${{ github.event.inputs.filter }}" ]; then
+            ARGS+=(--filter "${{ github.event.inputs.filter }}")
+          fi
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            ARGS+=(--dry-run)
+          fi
+          npx tsx scripts/runIssueClosureLoop.ts \
+            --repo "${{ github.repository }}" \
+            --spec-doc docs/architecture/ts-clean-code-p0-tickets.md \
+            --spec-doc docs/architecture/ts-agent-capability-p0-tickets.md \
+            "${ARGS[@]}"
+
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882 # v4.4.3
+        with:
+          name: closure-artifacts
+          path: |
+            scripts/.issue-closure-cache.json
+            EXECUTION_LOG.md
+          if-no-files-found: warn
+
+      - name: Commit cache + log
+        if: always()
+        run: |
+          git add scripts/.issue-closure-cache.json EXECUTION_LOG.md || true
+          git diff --cached --quiet || git commit -m "chore(closure-loop): persist cache + execution log"
+          # Push only when there's a commit to push.
+          if git rev-parse HEAD~1 >/dev/null 2>&1; then
+            git push origin HEAD:closure-loop-state || true
+          fi

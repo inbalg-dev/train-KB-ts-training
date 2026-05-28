@@ -1,0 +1,66 @@
+---
+description: How the va-op-alpha-ts pod is organised — pod, agents, verticals, platform.
+alwaysApply: true
+---
+
+# Pod architecture
+
+`va-op-alpha-ts` is a **pod** (one process / one server) that hosts
+**many agents** and is the TypeScript port of the Python `va-op-alpha`
+pod. The architecture is layered top-to-bottom as:
+
+1. **Pod** = the deployable unit (`src/`).
+2. **Agents** = independent capabilities under `src/agents/<agent_name>/`.
+3. **Verticals** = the eight per-agent slices each agent owns (soul,
+   skills, tools, router, memory, manners, evaluation, orchestration),
+   shipped as **markdown contracts** under
+   `agents/<name>/contracts/*.md`.
+4. **Platform** = pod-shared infrastructure (`runtime/`, `protocols/`,
+   `policy/`, `memory/`, `manners/`, `evaluation/`, `orchestration/`,
+   `controllers/`, `schemas/`, `adapters/`, `ports/`, `artifacts/`,
+   `configs/`, `application/`).
+
+## Hard rules
+
+- Each **agent** lives under exactly one folder
+  `src/agents/<agent_name>/`. Agent names are `snake_case`.
+- An agent's verticals (soul, skills, tools, router, memory, manners,
+  evaluation, orchestration) MUST belong to that one agent. No agent
+  shares its verticals with another agent on the same pod.
+- Code in `src/agents/<A>/` MUST NOT import code in `src/agents/<B>/`.
+  Cross-agent calls always go through the A2A protocol
+  (`message/send`, `message/stream`, `tasks/*`).
+- Code in `src/agents/<A>/` MAY import platform modules
+  (`@runtime/*`, `@protocols/*`, `@schemas/*`, etc.) — those are
+  pod-wide.
+- Each agent's `index.ts` (top-level barrel) registers its A2A method
+  namespace via
+  `import { registerExtension } from '@protocols/a2a.js'`.
+
+## Soft isolation
+
+The TS pod uses **naming conventions, folder layout, and
+`dependency-cruiser` boundaries** to enforce per-agent isolation.
+Reviewers catch cross-agent imports during code review using this
+rule and the banned-patterns rule (`99-banned-patterns.mdc`).
+
+## Where things go
+
+| You're adding... | It belongs in... |
+|---|---|
+| An agent-specific constant (A2A method, scope, default) | `agents/<name>/constants.ts` |
+| A new use case for one agent | `agents/<name>/application.ts` |
+| An external-surface adapter for one agent (HTTP, FS, subprocess, sandbox, MCP, …) | `agents/<name>/tools/<surface>.ts` (and re-export from `tools/index.ts`) |
+| A pod-wide adapter (>=2 agents) | `adapters/` |
+| Wire-format A2A schema | `schemas/a2aModels/` |
+| Cross-agent FSM | `runtime/fsm.ts` |
+| Authorization scope | `policy/index.ts` (`Action`) |
+| HITL/HOTL metadata key | `schemas/a2aModels/metadataKeys.ts` |
+| Guardrail wire helper | `policy/guardrails.ts` |
+
+## References
+
+- `src/agents/index.ts` — `createAgentRegistry` + soft-isolation rules
+- `src/protocols/a2a.ts` — wire constants and `registerExtension`
+- `src/agents/<agent>/contracts/ORCHESTRATION.md` — per-agent
+  agent-card / scope / contract spec.

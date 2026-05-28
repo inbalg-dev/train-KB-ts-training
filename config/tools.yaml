@@ -1,0 +1,4 @@
+# Tools manifest — Python-parity stub.
+# Source-of-truth: implementation_andrules.md §4.1, §4.5 (tool registry).
+# Verbatim port lands in P2-05 with the ToolExecutor adapters.
+tools: []

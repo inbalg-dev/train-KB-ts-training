@@ -1,0 +1,20 @@
+name: Deploy Staging
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy:
+    uses: ./.github/workflows/_aws-oidc.yml
+    with:
+      environment: staging
+  smoke:
+    needs: deploy
+    uses: ./.github/workflows/_smoke-verify.yml
+    with:
+      environment: staging
+      base-url: https://staging.example.invalid

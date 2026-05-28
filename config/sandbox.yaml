@@ -1,0 +1,13 @@
+# Sandbox manifest — Python-parity stub.
+# Source-of-truth: implementation_andrules.md §4.1, §10.5 #19 (G-AD-1).
+# Verbatim port lands in P2-07 with the sandbox adapters.
+defaultBackend: 'localDev'
+backends:
+  localDev:
+    enabled: true
+    maxOutputBytes: 10485760
+    timeoutMs: 30000
+  gvisor:
+    enabled: false
+  firecracker:
+    enabled: false

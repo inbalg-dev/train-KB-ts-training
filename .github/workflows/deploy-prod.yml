@@ -1,0 +1,20 @@
+name: Deploy Prod
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy:
+    uses: ./.github/workflows/_aws-oidc.yml
+    with:
+      environment: prod
+  smoke:
+    needs: deploy
+    uses: ./.github/workflows/_smoke-verify.yml
+    with:
+      environment: prod
+      base-url: https://prod.example.invalid

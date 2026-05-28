@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use va-op-alpha-ts, please cite it using the metadata below."
+title: "va-op-alpha-ts"
+version: "0.0.0"
+date-released: "2026-05-09"
+url: "https://github.com/Agentic-IT-Operations-RnD/va-op-alpha-ts"
+repository-code: "https://github.com/Agentic-IT-Operations-RnD/va-op-alpha-ts"
+license: "Apache-2.0"
+authors:
+  - family-names: "Nidam"
+    given-names: "Itay"
+    affiliation: "Agentic IT Operations R&D"
+    orcid: "https://orcid.org/0000-0000-0000-0000"
+keywords:
+  - "agentic operations"
+  - "A2A"
+  - "MCP"
+  - "AWS Bedrock AgentCore"

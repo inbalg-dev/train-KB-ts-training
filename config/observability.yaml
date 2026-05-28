@@ -1,0 +1,10 @@
+# Observability manifest — Python-parity stub.
+# Source-of-truth: implementation_andrules.md §4.1, §11.5 (runtime/tracing).
+# Verbatim port lands in P2-10.
+otel:
+  enabled: false
+  serviceName: 'va-op-alpha-ts'
+  exporter: 'console'
+logger:
+  level: 'info'
+  redactPii: true

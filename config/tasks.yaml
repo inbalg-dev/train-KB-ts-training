@@ -1,0 +1,7 @@
+# Tasks manifest — Python-parity stub.
+# Source-of-truth: implementation_andrules.md §4.1, §4.4 (task FSM).
+# Verbatim port lands in P2-06 with the tasks application service.
+defaults:
+  maxAttempts: 3
+  retryBackoffMs: 1000
+  ttlSec: 86400

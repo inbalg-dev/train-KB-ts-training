@@ -1,0 +1,22 @@
+name: Deploy Dev
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: ['main']
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy:
+    uses: ./.github/workflows/_aws-oidc.yml
+    with:
+      environment: dev
+  smoke:
+    needs: deploy
+    uses: ./.github/workflows/_smoke-verify.yml
+    with:
+      environment: dev
+      base-url: https://dev.example.invalid

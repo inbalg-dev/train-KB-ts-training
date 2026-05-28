@@ -1,0 +1,66 @@
+# CODEOWNERS — auto-assignment of PR reviewers per layer.
+#
+# Source-of-truth: implementation_andrules.md §10.5 D-9 + §11.7.
+# Mirrored by the layer names in `.dependency-cruiser.cjs` and the
+# `import-x/no-restricted-paths` zones in `eslint.config.mjs`.
+#
+# Syntax: <pattern> <space-separated GitHub @users or @org/teams>
+# Order matters: later patterns OVERRIDE earlier ones.
+#
+# TODO(P0-07): Replace placeholder teams with the actual @Agentic-IT-Operations-RnD
+# team handles once the GitHub teams are provisioned. Until then, the org owner
+# (@itayn) acts as the single fallback approver for every layer.
+
+# ---------------------------------------------------------------------------
+# Default — every file requires the platform/maintainer review
+# ---------------------------------------------------------------------------
+*                                       @itayn
+
+# ---------------------------------------------------------------------------
+# Hexagonal architecture layers (matches src/<layer>/ subtrees)
+# ---------------------------------------------------------------------------
+/src/domain/                            @itayn
+/src/ports/                             @itayn
+/src/application/                       @itayn
+/src/adapters/                          @itayn
+/src/controllers/                       @itayn
+/src/protocols/                         @itayn
+/src/runtime/                           @itayn
+
+# Cross-cutting modules
+/src/observability/                     @itayn
+/src/auth/                              @itayn
+/src/config/                            @itayn
+/src/schemas/                           @itayn
+/src/sdk/                               @itayn
+
+# ---------------------------------------------------------------------------
+# Security-sensitive areas — REQUIRE security review (gated even harder)
+# ---------------------------------------------------------------------------
+/src/auth/                              @itayn
+/src/policy/                            @itayn
+/src/configs/                           @itayn
+/SECURITY.md                            @itayn
+/.github/                               @itayn
+/.github/workflows/                     @itayn
+
+# ---------------------------------------------------------------------------
+# Supply-chain critical files — REQUIRE platform + security review
+# ---------------------------------------------------------------------------
+/package.json                           @itayn
+/package-lock.json                      @itayn
+/.dependency-cruiser.cjs                @itayn
+/eslint.config.mjs                      @itayn
+/tsconfig.json                          @itayn
+/Dockerfile                             @itayn
+/.github/dependabot.yml                 @itayn
+
+# ---------------------------------------------------------------------------
+# Tests / CI / docs
+# ---------------------------------------------------------------------------
+/tests/                                 @itayn
+/scripts/                               @itayn
+/docs/                                  @itayn
+/BACKLOG.md                             @itayn
+/implementation_andrules.md             @itayn
+/README.md                              @itayn

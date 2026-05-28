@@ -1,0 +1,13 @@
+# Guardrails manifest — Python-parity stub.
+# Source-of-truth: implementation_andrules.md §4.1, §4.4 (LayeredGuardrailChain),
+# §10.5 (X-5 BlastRadiusCap). Verbatim port lands in P2-08.
+chain:
+  - id: 'rate-limit'
+    enabled: true
+  - id: 'pii-redact'
+    enabled: true
+  - id: 'blast-radius-cap'
+    enabled: true
+blastRadiusCap:
+  maxAffectedHosts: 10
+  maxBytesAffected: 10485760

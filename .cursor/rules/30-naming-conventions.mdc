@@ -1,0 +1,124 @@
+---
+description: Naming conventions for folders, modules, classes, methods, scopes, and extension URIs.
+alwaysApply: true
+---
+
+# Naming conventions
+
+## Folders
+
+- Pod root: `src/`.
+- Agent root: `src/agents/<snake_case_name>/`.
+- Per-agent vertical contracts (markdown, in `agents/<name>/contracts/`):
+  uppercase singular nouns matching the vertical exactly (`SOUL.md`,
+  `SKILLS.md`, `TOOLS.md`, `ROUTER.md`, `MEMORY.md`, `MANNERS.md`,
+  `EVALUATION.md`, `ORCHESTRATION.md`). Verticals are MD-only by
+  design — do not add a per-vertical TS file inside an agent.
+- Per-agent runtime layers (TypeScript, top-level inside the agent):
+  the strict skeleton is `index.ts`, `constants.ts`, `application.ts`,
+  `certification.ts`, a `tools/` folder, and a `__tests__/` folder.
+  `config.yaml` is optional. See `.cursor/rules/10-agent-scaffolding.mdc`.
+- Per-agent tools folder: `agents/<name>/tools/` contains one module
+  per external surface (e.g. `sandbox.ts`, `codeAgent.ts`,
+  `httpClient.ts`). Module names are lowercase `camelCase` (TS
+  convention). `tools/index.ts` re-exports the public adapter
+  classes.
+
+## TypeScript modules
+
+- One module per concept; no umbrella files. Prefer
+  `agents/rca_codefix/application.ts` over generic `service.ts`.
+- `index.ts` re-exports the agent's public surface and registers its
+  A2A method namespace (imported from `constants`).
+- `constants.ts` is the single source of truth for an agent's
+  literals (identity, A2A method names, OAuth scopes, runtime
+  defaults). Export every reusable literal as
+  `export const ... as const`. Other modules import from `constants`
+  instead of re-typing the literal.
+
+## Constants (per agent)
+
+- File: `agents/<name>/constants.ts`. Always present.
+- Identifier style: `UPPER_SNAKE_CASE` for module-level constants,
+  declared with `as const`.
+- Naming patterns:
+  - `AGENT_NAME`, `AGENT_VERSION` for identity.
+  - `A2A_METHOD_<VERB>` (`A2A_METHOD_START`, `A2A_METHOD_APPROVE_PR`)
+    for individual JSON-RPC methods.
+  - `A2A_METHOD_NAMESPACE` for the `ReadonlySet<string>` of all the
+    agent's methods.
+  - `<NAME>_SCOPES` (`DEFAULT_SCOPES`, `APPROVE_SCOPES`) for OAuth
+    scope bundles (`ReadonlySet<Action>`).
+  - `PUBLIC_SURFACE_<LABEL>` for report-facing aggregations of method
+    names.
+  - `DEFAULT_<NAME>` (`DEFAULT_MODEL_PROFILE`,
+    `DEFAULT_TIMEOUT_SECONDS`) for runtime defaults.
+
+## Tools (per agent)
+
+- Folder: `agents/<name>/tools/`. Contains `index.ts`, `README.md`,
+  and one module per external surface.
+- Module names: lowercase `camelCase`, named for the surface
+  (`sandbox.ts`, `codeAgent.ts`, `httpClient.ts`, `mcpServer.ts`).
+- Public adapter classes: `PascalCase`, ending in `Tool` or
+  `Adapter` (e.g. `LocalDevSandboxLifecycle`,
+  `CursorCliCodeAgentAdapter`).
+- Private helpers: prefix with `_` or keep them module-private (no
+  `export`).
+
+## Classes
+
+- `PascalCase` for classes, `camelCase` for functions and variables.
+- Zod models for wire shapes use the spec name verbatim (`AgentCard`,
+  `Message`, `TaskStatus`). The exported schema is `<Name>Schema` and
+  the inferred type is `<Name>`.
+- Internal data classes that mirror a wire shape append `Record` /
+  `Spec` / `Bundle` (e.g. `ContractBundle`, `RcaStartRequest`).
+
+## A2A methods
+
+- **Canonical**: `<resource>/<verb>` (e.g. `message/send`, `tasks/get`,
+  `tasks/pushNotificationConfig/list`).
+- **Agent-specific**: `<agent>/<verb>` (e.g. `rca/start`,
+  `incident/triage`). Always lowercase, no underscores.
+
+## Wire enums
+
+- `TaskState`: kebab-case, American spelling.
+- `MessageRole`: lowercase singular (`user`, `agent`).
+- Severity / criticality enums: lowercase singular (`low`, `medium`,
+  `high`, `critical`).
+
+## OAuth scopes
+
+- Format: `<resource>:<action>` (`task:read`, `agent:supervise`,
+  `repo:pr:approve`).
+- Bundle scopes: documented in `policy/index.ts::Action` and in each
+  agent's `contracts/ORCHESTRATION.md`.
+
+## Extension URIs
+
+- Pattern: `https://va-op-alpha.example.com/extensions/<name>/<version>`.
+- Names are lowercase with hyphens (`hitl`, `observability`,
+  `guardrail-event`). Versions are `v<n>` (`v1`, `v2`).
+- Declared centrally in `schemas/a2aModels/extensions.ts`.
+
+## Metadata keys
+
+- camelCase for short keys (`tenantId`, `requiresSignature`).
+- Dotted lowercase for namespaced keys (`risk.score`, `trace.id`,
+  `agent.id`, `cost.usd`).
+- All keys live in `schemas/a2aModels/metadataKeys.ts`. Never type a
+  metadata key as a literal string in business logic.
+
+## Tests
+
+- File: `<topic>.test.ts` (alongside source under `__tests__/`) or
+  `tests/<project>/<scenario>.test.ts`.
+- Describe block: `'<Topic>'` (e.g. `'A2A wire-protocol surface'`).
+- It block: `'<scenario>'`.
+
+## Cursor rules files
+
+- File: `.cursor/rules/<NN>-<kebab-case-topic>.mdc` where `<NN>` keeps
+  the natural read order.

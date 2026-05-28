@@ -1,0 +1,90 @@
+---
+description: HITL (Human-In-The-Loop) contracts an agent must implement to satisfy A2A v0.3.x.
+globs:
+  - "src/agents/**"
+  - "src/runtime/fsm.ts"
+  - "src/application/**"
+  - "src/schemas/a2aModels/metadataKeys.ts"
+alwaysApply: false
+---
+
+# HITL contract checklist
+
+A pod-hosted agent that pauses for a human MUST satisfy every item
+below. The HITL extension URI is
+`https://va-op-alpha.example.com/extensions/hitl/v1`.
+
+## Wire-state contract
+
+- Pause states: emit `input-required` or `auth-required` (kebab-case,
+  American spelling). Never `input_required`.
+- Map durable FSM `WaitingOnHuman` to wire `input-required` via
+  `runtime/fsm.ts::wireStateFor`.
+- Resume by accepting a `message/send` request whose payload includes
+  the `taskId` of the paused task.
+
+## Pause-record contract
+
+When emitting a `TaskStatus.message` for a HITL pause, the
+`message.metadata` MUST include all of:
+
+- `formSchema` (JSON Schema describing the form for the human).
+- `approverRole` (which role/group is allowed to approve).
+- `timeoutSeconds` (after which the task expires/escalates).
+- `criticalityLevel` (one of `low`, `medium`, `high`, `critical`).
+- `expectedVersion` (optimistic concurrency token).
+
+Optional but recommended:
+
+- `approverBinding` (specific human/identity).
+- `escalationRules` (escalation policy structure).
+- `requiresSignature` (boolean — if true, the resume artifact must
+  carry `signedBy` + `signatureVerificationUrl`).
+
+All keys are imported from `@schemas/a2aModels/metadataKeys.js`.
+Never type the literal strings.
+
+## Resume contract
+
+- The resume `message/send` MUST include the same `taskId` as the
+  paused task.
+- The resume message metadata SHOULD include `approvalReceiptJwt` (a
+  detached JWT-signed approval receipt) and `approvalTimestamp` (ISO
+  8601). The pod will reject resumes whose `expectedVersion` does not
+  match the paused task's current version.
+
+## FSM contract
+
+- `runtime/fsm.ts::DurableTaskState.WaitingOnHuman` is the only
+  durable state that maps to wire `input-required` alongside the
+  shorter `DurableTaskState.InputRequired`.
+- `WaitingOnHuman` only transitions to `Working` (via resume),
+  `Canceled` (via `tasks/cancel`), `Rejected` (via timeout), or
+  `Failed`.
+
+## Error contract
+
+When a HITL flow fails:
+
+- Validation failure on resume → `A2AErrorCode.MessageValidationError`
+  (`-32009`).
+- Approval expired → `A2AErrorCode.TimeoutError` (`-32010`).
+- Insufficient credentials → `A2AErrorCode.InsufficientCredentials`
+  (`-32011`).
+
+All codes come from `@protocols/a2a.js::A2AErrorCode`.
+
+## Tests
+
+A new HITL flow MUST add tests for at least:
+
+1. The pause emits `input-required` with all required metadata.
+2. A wrong `expectedVersion` is rejected with `-32009`.
+3. A timeout transitions to a terminal state after `timeoutSeconds`.
+4. A successful resume re-enters `Working`.
+
+## See also
+
+- `src/agents/<agent>/contracts/ORCHESTRATION.md` — per-agent
+  orchestration contract.
+- `50-hotl-observability.mdc` — supervisor-side observability rules.

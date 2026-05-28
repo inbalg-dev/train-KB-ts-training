@@ -1,0 +1,84 @@
+---
+description: Banned patterns the reviewer/CI rejects in PRs to va-op-alpha-ts.
+alwaysApply: true
+---
+
+# Banned patterns
+
+If you see any of these in a diff, fix it. CI / human review will
+reject the PR otherwise. Each entry includes the canonical replacement.
+
+## Wire-state spelling
+
+| Banned | Replacement |
+|---|---|
+| `"input_required"` | `"input-required"` |
+| `"inputrequired"` | `"input-required"` |
+| `"input required"` | `"input-required"` |
+| `"cancelled"` (in any wire payload, JSON Schema, AgentCard) | `"canceled"` |
+| `"CANCELLED"` (in any enum value) | `"canceled"` |
+| `"AUTH_REQUIRED"` (uppercase / underscore on the wire) | `"auth-required"` |
+
+Note: the **enum identifier** `TaskState.Canceled` /
+`DurableTaskState.Canceled` is fine in code; only the **wire string**
+spelling is policed.
+
+## Imports
+
+| Banned | Replacement |
+|---|---|
+| `from '@application/rcaCodefix/...'` for agent code | `from '@/agents/rca_codefix/application.js'` |
+| `from '@adapters/rcaCodefix/...'` for agent code | `from '@/agents/rca_codefix/tools/<surface>.js'` |
+| `from '@/agents/rca_codefix/adapters/...'` | `from '@/agents/rca_codefix/tools/<surface>.js'` |
+| `from '@certification/rcaCodefix/...'` | `from '@/agents/rca_codefix/certification.js'` |
+| `from '@/agents/<A>/...'` inside `agents/<B>/` (any cross-agent import) | Use A2A protocol or a shared platform module. |
+
+## A2A method handling
+
+| Banned | Replacement |
+|---|---|
+| Hard-coding `-32001` etc. as integer literals | Use `A2AErrorCode.<Name>` from `@protocols/a2a.js`. |
+| Adding agent-specific methods to `CANONICAL_A2A_METHODS` | Use `registerExtension` from `@protocols/a2a.js`. |
+| String literal `"rca/start"` (or any agent A2A method) in `application.ts`, `tools/`, `certification.ts`, or tests | `import { A2A_METHOD_START } from './constants.js'`. All agent literals live in `constants.ts`. |
+| String literal `"agent:read"` (or any agent scope bundle) inside an agent module | `import { DEFAULT_SCOPES } from './constants.js'` (or the named bundle). |
+
+## Metadata bags
+
+| Banned | Replacement |
+|---|---|
+| `metadata["cost.usd"] = …` (raw string key) | `metadata[COST_USD] = …` (import from `@schemas/a2aModels/metadataKeys.js`). |
+| `metadata["traceparent"] = traceId` (ad-hoc key) | `metadata[TRACEPARENT] = traceId`. |
+| `metadata["model"] = …` | `metadata[MODEL] = …`. |
+
+## Extension URIs
+
+| Banned | Replacement |
+|---|---|
+| `urn:va-op-alpha:hitl:v1` (URN form) | `https://va-op-alpha.example.com/extensions/hitl/v1`. |
+| Hard-coded extension URIs | Import from `@schemas/a2aModels/extensions.js`. |
+| Inline copies of `EXT_HITL_V1` / `EXT_HOTL_OBSERVABILITY_V1` / `EXT_GUARDRAIL_EVENT_V1` outside the schema module | Re-import from the canonical schema module. |
+
+## Authorization
+
+| Banned | Replacement |
+|---|---|
+| String literal `"task:read"` in code | `Action.TaskRead` from `@policy/index.js`. |
+| Granting `agent:supervise` without also granting `agent:read` | Use the `SUPERVISOR_SCOPES` bundle from `@policy/index.js`. |
+
+## Folder layout
+
+| Banned | Replacement |
+|---|---|
+| `application/<agentName>.ts` for new agent code | `agents/<agent_name>/application.ts`. |
+| `adapters/<agentName>.ts` for new agent adapters | `agents/<agent_name>/tools/<surface>.ts`. |
+| Flat `agents/<agent_name>/adapters.ts` (umbrella file) | `agents/<agent_name>/tools/<surface>.ts`, one module per external surface, re-exported from `tools/index.ts`. |
+| Per-vertical TypeScript stubs inside an agent (`soul.ts`, `skills.ts`, `tools.ts`, `router.ts`, `memory.ts`, `manners.ts`, `evaluation.ts`, `orchestration.ts`) | A markdown contract under `agents/<name>/contracts/<VERTICAL>.md`. Verticals are MD-only by design. |
+| Generic file names inside an agent (`service.ts`, `helper.ts`) | `application.ts`, `constants.ts`, `certification.ts`, or a tool module under `tools/`. |
+| Hard-coded literals (A2A method, scope, agent_id, default profile) inside `application.ts`, `tools/`, `certification.ts`, or tests | An `as const` value in `agents/<name>/constants.ts`, imported by name. |
+
+## Task state
+
+| Banned | Replacement |
+|---|---|
+| Re-using the in-process `domain/task/task.types.ts::DurableTaskState` for wire payloads | Use the spec-faithful `TaskState` from `@protocols/a2a.js` for wire, and `DurableTaskState` from `@runtime/fsm.js` for internal FSM. Project via `wireStateFor`. |
+| Defining a parallel A2A `Task` interface ad-hoc | Use `Task` from `@schemas/a2aModels/task.js`. |

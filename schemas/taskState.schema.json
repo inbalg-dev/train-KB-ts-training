@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://va-op-alpha-ts.example/schemas/taskState.schema.json",
+  "title": "DurableTaskState",
+  "description": "Task aggregate state envelope. Source-of-truth: implementation_andrules.md §4.4. Mirrors src/domain/task/task.types.ts.",
+  "type": "object",
+  "required": [
+    "taskId",
+    "tenantId",
+    "principalId",
+    "state",
+    "title",
+    "version",
+    "createdAt",
+    "updatedAt"
+  ],
+  "properties": {
+    "taskId": { "type": "string", "format": "uuid" },
+    "tenantId": { "type": "string", "format": "uuid" },
+    "principalId": { "type": "string", "format": "uuid" },
+    "state": {
+      "enum": [
+        "created",
+        "planned",
+        "in_progress",
+        "awaiting_human",
+        "paused",
+        "failed",
+        "compensated",
+        "completed",
+        "canceled"
+      ]
+    },
+    "title": { "type": "string", "minLength": 1 },
+    "version": { "type": "integer", "minimum": 1 },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "updatedAt": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

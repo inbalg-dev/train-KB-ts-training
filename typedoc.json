@@ -1,0 +1,20 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "entryPoints": ["src/index.ts"],
+  "out": "docs-site",
+  "tsconfig": "tsconfig.build.json",
+  "treatWarningsAsErrors": true,
+  "validation": {
+    "notDocumented": false,
+    "invalidLink": true,
+    "notExported": true
+  },
+  "skipErrorChecking": false,
+  "excludePrivate": true,
+  "excludeProtected": false,
+  "excludeInternal": true,
+  "categorizeByGroup": true,
+  "githubPages": true,
+  "highlightLanguages": ["bash", "javascript", "js", "json", "mermaid", "typescript"],
+  "plugin": ["typedoc-plugin-coverage"]
+}

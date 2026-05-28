@@ -1,0 +1,55 @@
+# Node / npm
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm/
+.pnpm-store/
+
+# Build output
+dist/
+build/
+*.tsbuildinfo
+cdk.out/
+
+# Test / coverage
+coverage/
+.vitest-cache/
+.cache/
+.nyc_output/
+
+# Project artifacts (audit JSONs, SBOMs, profiles, evidence)
+# IMPORTANT: anchor with leading "/" so this does NOT shadow src/artifacts/
+# (the layer barrel under §11.5 — accidentally swallowed by bare `artifacts/`
+# during P0; see fix in P1 commit).
+/.artifacts/
+/artifacts/
+docs-site/
+
+# Tooling caches
+.eslintcache
+.prettiercache
+
+# Editors
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Env files (NEVER commit)
+.env
+.env.local
+.env.*.local
+
+# Logs
+logs/
+*.log
+
+# Temp
+tmp/
+temp/
+*.tmp
+/EXECUTION_LOG.md.tmp

@@ -1,0 +1,25 @@
+#!/usr/bin/env sh
+# .husky/pre-commit §15.5.3 + §15.5.4
+# Strict per-commit gates:
+#   1. lint-staged   — format / lint / typecheck on staged files
+#   2. gitleaks      — secret scan on staged content (P0-06 integration)
+# Bypassable only on wip/* and spike/* branches via --no-verify; CI re-runs
+# the same chain on every PR push so any bypass becomes visible at PR time.
+
+set -e
+
+# 1. Format / lint / typecheck via lint-staged
+npx --no -- lint-staged --concurrent=false
+
+# 2. Secret scanning — gitleaks pre-commit (sub-300 ms on staged content).
+#    If the gitleaks binary is not installed locally, print a one-time hint
+#    and continue (CI re-runs the same scan as a required check, see
+#    .github/workflows/security.yml landed by P3-13). This avoids hard-failing
+#    every developer until they install gitleaks themselves.
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks protect --staged --redact --config gitleaks.toml --no-banner
+else
+  echo "::notice::gitleaks not installed locally — skipping pre-commit secret scan."
+  echo "          Install: brew install gitleaks  (or: https://github.com/gitleaks/gitleaks#installing)"
+  echo "          CI still runs the scan on every PR push (security.yml — lands P3-13)."
+fi

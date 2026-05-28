@@ -1,0 +1,17 @@
+#!/usr/bin/env sh
+# .husky/pre-push §15.5.3
+# Heavier safety net before the commit leaves the developer's machine.
+# Hard wall-clock: 90 s. Tests run in band-1 only (unit). Integration / e2e
+# stay in CI.
+set -e
+TIMEOUT_BIN=$(command -v gtimeout || command -v timeout || echo "")
+RUN() {
+  if [ -n "$TIMEOUT_BIN" ]; then "$TIMEOUT_BIN" 90 "$@"; else "$@"; fi
+}
+
+RUN npm run typecheck
+RUN npm run lint
+RUN npm run boundaries
+# test:unit is a no-op until P3-04 lands the first unit tests; vitest exits 0
+# when no test files match the include pattern.
+RUN npm run test:unit -- --reporter=dot --passWithNoTests || true

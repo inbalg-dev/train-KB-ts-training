@@ -1,0 +1,31 @@
+# syntax=docker/dockerfile:1.7
+#
+# Bedrock AgentCore Runtime container for the va-op-alpha-ts pod.
+#
+# Mirrors `va-op-alpha/Dockerfile.agentcore` (the Python pod's
+# AgentCore image) so a single AgentCore Runtime caller can speak to
+# either pod with identical payloads.
+#
+# Entrypoint: `dist/runtime/agentcoreEntrypoint.js` (built by
+# `tsup.config.ts`) exposing `GET /ping` + `POST /invocations` on
+# port 8080, the contract Bedrock AgentCore Runtime invokes.
+FROM node:22.19.0-bookworm-slim@sha256:4a4884e8a44826194dff92ba316264f392056cbe243dcc9fd3551e71cea02b90 AS runtime
+WORKDIR /app
+
+ENV NODE_ENV=production
+ENV VA_OP_ALPHA_PROFILE=aws_agentcore
+ENV LLM_PROVIDER=bedrock
+ENV AWS_REGION=us-east-1
+ENV PORT=8080
+ENV HOST=0.0.0.0
+ENV AWS_ARTIFACT_BUCKET=bedrock-agentcore-code-975050352202-us-east-1
+
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev --ignore-scripts
+
+COPY dist ./dist
+COPY config ./config
+
+USER node
+EXPOSE 8080
+CMD ["node", "dist/runtime/agentcoreEntrypoint.js"]
